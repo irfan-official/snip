@@ -30,7 +30,6 @@ services:
         condition: service_healthy
     environment:
       PORT: "8080"
-      SHORT_BASE_URL: "${SHORT_BASE_URL:-http://localhost:3000}"
       CORS_ALLOW_ORIGIN: "${CORS_ALLOW_ORIGIN:-http://localhost:3000}"
       DATABASE_URL: "${DATABASE_URL:-postgres://${POSTGRES_USER:-shortener}:${POSTGRES_PASSWORD:-shortener}@db:5432/${POSTGRES_DB:-shortener}?sslmode=disable}"
     expose:

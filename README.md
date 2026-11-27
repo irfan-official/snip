@@ -32,7 +32,8 @@ docker compose -f docker-compose.yml up --build
 Open `http://localhost:3000`. PostgreSQL is available on host port `5433` by
 default; the API uses the internal Compose network. Change `POSTGRES_PORT` or
 `FRONTEND_PORT` in the root `.env` if those host ports are occupied. For deployment, set
-`SHORT_BASE_URL` to the public frontend origin, use strong database credentials,
+`SHORT_BASE_URL` in `server/.env` to the public frontend origin (the example is
+`https://snip.irfans.dev`), use strong database credentials,
 and set `COOKIE_SECURE=true` behind HTTPS.
 
 Stop the services with `docker compose -f docker-compose.yml down`. The named

@@ -25,7 +25,7 @@ func main() {
 
 	shortBaseURL := os.Getenv("SHORT_BASE_URL")
 	if shortBaseURL == "" {
-		shortBaseURL = "http://localhost:" + port
+		shortBaseURL = "http://localhost:3000"
 	}
 
 	databaseURL := os.Getenv("DATABASE_URL")
