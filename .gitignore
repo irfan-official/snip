@@ -1,0 +1,24 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# JavaScript dependencies and generated builds
+**/node_modules/
+**/dist/
+**/build/
+
+# Go build outputs and test artifacts
+**/bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Local data and logs
+data/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
