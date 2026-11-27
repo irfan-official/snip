@@ -9,6 +9,16 @@ type DialogMode = 'login' | 'register' | 'profile'
 type LinkFilter = 'all' | 'starred'
 type Theme = 'light' | 'dark'
 
+const HERO_HEXAGONS = Array.from({ length: 35 * 22 }, (_, index) => {
+  const row = Math.floor(index / 35)
+  const column = index % 35
+  return {
+    x: 20 + column * 40 + (row % 2) * 20,
+    y: 22 + row * 34.5,
+  }
+})
+const HERO_GLOWING_HEXAGONS = new Set([2 * 35 + 11, 3 * 35 + 15, 4 * 35 + 9, 5 * 35 + 17, 6 * 35 + 12, 7 * 35 + 19, 8 * 35 + 10, 9 * 35 + 15, 10 * 35 + 20, 11 * 35 + 12, 12 * 35 + 17, 13 * 35 + 9, 14 * 35 + 14, 15 * 35 + 18])
+
 function App() {
   const [account, setAccount] = useState<Account | null>(null)
   const [theme, setTheme] = useState<Theme>(() => window.localStorage.getItem('snip-theme') === 'dark' ? 'dark' : 'light')
@@ -277,6 +287,13 @@ function App() {
               <div className="hero-proof"><span className="proof-check">✓</span> Free to use <span className="proof-divider">·</span> No credit card required</div>
             </div>
             <div className="hero-visual" aria-hidden="true">
+              <svg className="hero-hexagon-pattern" viewBox="0 0 1460 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {HERO_HEXAGONS.map(({ x, y }, index) => (
+                  <g className={`hero-hexagon-cell${HERO_GLOWING_HEXAGONS.has(index) ? ' is-lit' : ''}`} key={index} transform={`translate(${x} ${y})`}>
+                    <path d="M20 0 40 11.5v23L20 46 0 34.5v-23L20 0Z" />
+                  </g>
+                ))}
+              </svg>
               <div className="preview-window">
                 <div className="preview-topbar">
                   <span className="preview-brand-icon">
